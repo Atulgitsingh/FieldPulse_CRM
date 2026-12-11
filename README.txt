@@ -41,3 +41,18 @@ SECURITY / PRODUCTION
 - Configure upload limits and web server permissions appropriately.
 - Add CSRF protection, audit logs, rate limits and a dedicated database user before production use.
 - This is a starter project; test thoroughly before using with real customer data.
+
+GPS REQUIRED / CRM LOCK FEATURE (ADDED)
+--------------------------------------
+- On every CRM page, the GPS guard requests a fresh browser location.
+- Until a location fix is received, a full-screen Location Required lock covers the CRM.
+- If location permission is denied, GPS is switched off, or the location becomes unavailable, the lock is shown again.
+- When the user returns to the page, location is checked again before CRM access is restored.
+- The browser must be given Location permission. On hosted sites, HTTPS is required. localhost is also allowed for local testing.
+- This is a browser-side access lock, not a tamper-proof security boundary. A user can bypass client-side checks with developer tools or a modified browser; enforce critical permissions on the server for production.
+
+ANDROID APK / BACKGROUND LIMITATION
+-----------------------------------
+This ZIP contains the Core PHP website, not an Android Studio project. The GPS guard works while the website/WebView is running and re-checks when the user returns to it. A normal PHP website or WebView JavaScript cannot keep tracking GPS after the app is fully closed or guarantee the app is stopped while it is closed.
+
+For the APK to detect GPS changes while in the background, the Android Studio project must also be updated with native Android location handling (foreground service, visible persistent notification, runtime location permissions, and Android-version-specific background permission where appropriate). Android may restrict or stop background work, and the user must be informed and grant the required permissions. Upload the Android Studio project ZIP to add and test that native part. Do not claim background tracking is active from this PHP ZIP alone.
