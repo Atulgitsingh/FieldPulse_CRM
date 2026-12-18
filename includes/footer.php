@@ -1,3 +1,3 @@
-</main><footer class="footer">FieldPulse CRM · Field sales made simple</footer>
-<script src="assets/gps-guard.js"></script>
+</main><footer class="footer">FieldPulse CRM · Field sales, organised</footer>
+<script src="assets/fx.js?v=20"></script>
 </body></html>

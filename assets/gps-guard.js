@@ -9,11 +9,11 @@
   overlay.innerHTML = `
     <div class="gps-lock-card">
       <div class="gps-lock-icon" aria-hidden="true">⌖</div>
-      <h2>Location Required</h2>
-      <p>FieldPulse CRM use karne ke liye phone ka GPS/Location ON rakhein aur browser ko location permission dein.</p>
-      <div class="gps-lock-status" id="gpsGuardStatus">Checking your location…</div>
-      <button type="button" id="gpsGuardRetry">Check Location Again</button>
-      <small class="gps-lock-help">GPS ON karne ke baad yahan dobara tap karein.</small>
+      <h2>Enable Location to Continue</h2>
+      <p>FieldPulse CRM requires your device location to be turned on while using the app. Please enable Location Services and allow location access in your browser to continue.</p>
+      <div class="gps-lock-status" id="gpsGuardStatus" aria-live="polite">Verifying your location…</div>
+      <button type="button" id="gpsGuardRetry">I’ve Turned On Location — Retry</button>
+      <small class="gps-lock-help">Your workspace will become available automatically once your location is detected.</small>
     </div>`;
   document.body.appendChild(overlay);
   document.body.classList.add('gps-locked');
@@ -47,9 +47,9 @@
 
   function onError(error) {
     const messages = {
-      1: 'Location permission denied. Browser settings mein Location permission Allow karein.',
-      2: 'GPS/location signal nahi mil raha. Phone ki Location setting ON karein.',
-      3: 'Location check timeout. GPS ON karke dobara try karein.'
+      1: 'Location permission is blocked. Please open your browser site settings, set Location to Allow, and try again.',
+      2: 'Your device location is unavailable. Turn on Location Services in your phone settings, then try again.',
+      3: 'Location verification timed out. Move to an area with a clearer signal and try again.'
     };
     lock(messages[error && error.code] || 'Location unavailable. GPS ON karke dobara try karein.');
   }
@@ -76,7 +76,7 @@
     queuedCheck = false;
     lastCheckStartedAt = Date.now();
     retry.disabled = true;
-    status.textContent = 'Fetching GPS location…';
+    status.textContent = 'Verifying device location…';
 
     navigator.geolocation.getCurrentPosition(position => {
       checking = false;
@@ -105,4 +105,5 @@
   document.addEventListener('visibilitychange', checkWhenStale);
   window.addEventListener('pageshow', checkWhenStale);
   window.addEventListener('focus', checkWhenStale);
+  window.setInterval(checkWhenStale, VERIFY_INTERVAL);
 })();
